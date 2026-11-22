@@ -3,7 +3,7 @@ MAIN_COMPOSE = docker-compose.yaml
 # Minimum number of days a release must have been published before update-images picks it up.
 MIN_AGE_DAYS ?= 7
 # Extra comma separated image names to skip (on top of .github/dependabot.yaml ignores).
-IGNORE ?=
+IGNORE ?= docker.io/redis,docker.io/postgres,docker.io/postgis/postgis,ghcr.io/immich-app/postgres
 # Comma separated image names to restrict the image check to.
 ONLY ?=
 # Maximum concurrent registry requests.
