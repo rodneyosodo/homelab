@@ -1,7 +1,7 @@
 services:
   grafana:
     container_name: grafana
-    image: docker.io/grafana/grafana:13.3.0
+    image: docker.io/grafana/grafana:13.3.1
     restart: unless-stopped
     user: root
     networks:

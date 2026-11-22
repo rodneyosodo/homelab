@@ -1,7 +1,7 @@
 services:
   kener:
     container_name: kener
-    image: docker.io/rajnandan1/kener:v4.1.10
+    image: docker.io/rajnandan1/kener:v4.2.1
     restart: unless-stopped
     networks:
       - homelab-network
