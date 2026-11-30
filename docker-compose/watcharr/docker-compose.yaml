@@ -1,7 +1,7 @@
 services:
   watcharr:
     container_name: watcharr
-    image: ghcr.io/sbondco/watcharr:v4.3.0
+    image: ghcr.io/sbondco/watcharr:v4.4.0
     restart: unless-stopped
     networks:
       - homelab-network
