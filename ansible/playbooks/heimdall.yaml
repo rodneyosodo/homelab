@@ -61,7 +61,7 @@
     - name: Add Proxmox repository to sources.list
       ansible.builtin.lineinfile:
         path: /etc/apt/sources.list
-        line: deb http://download.proxmox.com/debian bookworm pve-no-subscription
+        line: deb http://download.proxmox.com/debian/pbs bookworm pbs-no-subscription
         state: present
         create: true
         mode: 0644
