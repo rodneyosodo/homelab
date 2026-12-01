@@ -44,7 +44,7 @@ backup:
 kubernetes:
   hosts:
     galana:
-      ansible_host: tana
+      ansible_host: galana
       ansible_connection: ssh
       ansible_user: rodneyosodo
 
