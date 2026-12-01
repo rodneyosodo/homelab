@@ -90,6 +90,10 @@ func (v version) less(o version) bool {
 	return false
 }
 
+type ref struct {
+	name, tag string
+}
+
 type occurrence struct {
 	path string
 	line int
@@ -399,7 +403,7 @@ func newLister(name string) tagLister {
 	return &registry{host: host, repo: repo}
 }
 
-func resolve(name, tag string, minAge time.Duration, now time.Time) result {
+func resolve(name, tag string, minAge time.Duration, now time.Time, lister tagLister) result {
 	res := result{name: name, tag: tag}
 	current, ok := parseTag(tag)
 	if !ok {
@@ -407,7 +411,6 @@ func resolve(name, tag string, minAge time.Duration, now time.Time) result {
 		return res
 	}
 
-	lister := newLister(name)
 	tags, err := lister.tags(tag)
 	if err != nil {
 		res.err = fmt.Errorf("cannot list tags: %w", err)
@@ -497,6 +500,24 @@ func composeFiles(dir string) ([]string, error) {
 	return files, nil
 }
 
+// applyUpdates rewrites every recorded image line that has an approved update.
+func applyUpdates(contents map[string][]string, occurrences map[ref][]occurrence, results []result) (map[string]bool, int) {
+	changed := map[string]bool{}
+	updates := 0
+	for _, res := range results {
+		if res.newTag == "" {
+			continue
+		}
+		for _, o := range occurrences[ref{res.name, res.tag}] {
+			old, repl := res.name+":"+res.tag, res.name+":"+res.newTag
+			contents[o.path][o.line] = strings.Replace(contents[o.path][o.line], old, repl, 1)
+			changed[o.path] = true
+			updates++
+		}
+	}
+	return changed, updates
+}
+
 func main() {
 	root := flag.String("root", ".", "repository root")
 	minAgeDays := flag.Int("min-age", 7, "minimum release age in days")
@@ -519,7 +540,6 @@ func main() {
 		os.Exit(1)
 	}
 
-	type ref struct{ name, tag string }
 	occurrences := map[ref][]occurrence{}
 	contents := map[string][]string{}
 	for _, path := range files {
@@ -555,7 +575,7 @@ func main() {
 		wg.Add(1)
 		go func(r ref) {
 			defer wg.Done()
-			results <- resolve(r.name, r.tag, minAge, now)
+			results <- resolve(r.name, r.tag, minAge, now, newLister(r.name))
 		}(r)
 	}
 	wg.Wait()
@@ -572,7 +592,6 @@ func main() {
 		return sorted[i].tag < sorted[j].tag
 	})
 
-	changed := map[string]bool{}
 	updates, failures := 0, 0
 	for _, res := range sorted {
 		switch {
@@ -585,16 +604,11 @@ func main() {
 				note = "  [" + res.note + "]"
 			}
 			fmt.Fprintf(os.Stderr, "  update  %s: %s -> %s%s\n", res.name, res.tag, res.newTag, note)
-			for _, o := range occurrences[ref{res.name, res.tag}] {
-				old, repl := res.name+":"+res.tag, res.name+":"+res.newTag
-				contents[o.path][o.line] = strings.Replace(contents[o.path][o.line], old, repl, 1)
-				changed[o.path] = true
-				updates++
-			}
 		case res.note != "":
 			fmt.Fprintf(os.Stderr, "  skip    %s:%s  [%s]\n", res.name, res.tag, res.note)
 		}
 	}
+	changed, updates := applyUpdates(contents, occurrences, sorted)
 
 	switch {
 	case updates == 0:

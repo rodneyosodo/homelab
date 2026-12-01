@@ -33,6 +33,28 @@ jobs:
 
       - uses: pre-commit/action@v3.0.1
 
+  go:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: scripts/update-images
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: scripts/update-images/go.mod
+          cache: false
+
+      - name: Test image updater
+        run: go test ./...
+
+      - name: Vet image updater
+        run: go vet ./...
+
   docker-compose:
     runs-on: ubuntu-latest
 
@@ -71,6 +93,20 @@ jobs:
       - name: Terraform validate
         run: terraform validate
         working-directory: terraform/${{ matrix.machines }}
+
+  terraform-fmt:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v4
+
+      - name: Terraform fmt check (including shared modules)
+        run: terraform fmt -check -recursive
+        working-directory: terraform
 
   ansible:
     runs-on: ubuntu-latest
