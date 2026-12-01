@@ -63,7 +63,7 @@ services:
 
   gitea-runner:
     container_name: gitea-runner
-    image: docker.io/gitea/runner:6.0.1
+    image: docker.io/gitea/runner:6.1.0
     restart: unless-stopped
     networks:
       - homelab-network
