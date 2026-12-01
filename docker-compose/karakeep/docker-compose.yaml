@@ -1,3 +1,7 @@
+networks:
+  karakeep-browser:
+    driver: bridge
+
 services:
   karakeep-app:
     container_name: karakeep-app
@@ -5,6 +9,7 @@ services:
     restart: unless-stopped
     networks:
       - homelab-network
+      - karakeep-browser
     security_opt:
       - no-new-privileges:true
     volumes:
@@ -29,12 +34,14 @@ services:
       - CRAWLER_FULL_PAGE_SCREENSHOT=true
       - CRAWLER_ENABLE_ADBLOCKER=true
 
+  # CDP has no authentication: keep it off homelab-network so only the app
+  # (the sole other member of karakeep-browser) can reach port 9222.
   karakeep-chrome:
     container_name: karakeep-chrome
     image: docker.io/zenika/alpine-chrome:124
     restart: unless-stopped
     networks:
-      - homelab-network
+      - karakeep-browser
     security_opt:
       - no-new-privileges:true
     command:

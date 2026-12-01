@@ -1,3 +1,7 @@
+networks:
+  gitea-runner:
+    driver: bridge
+
 services:
   gitea:
     container_name: gitea
@@ -31,7 +35,7 @@ services:
       - 4020:3000
       - 4021:22
     healthcheck:
-      test: ["CMD", "curl", "-f", "https://git.rodneyosodo.com"]
+      test: ["CMD", "curl", "-fsS", "http://localhost:3000/"]
       interval: 10s
       retries: 3
       start_period: 30s
@@ -61,21 +65,47 @@ services:
       timeout: 5s
       retries: 5
 
+  # Restricted view of the host Docker socket for the Gitea Actions runner.
+  # Pinned by digest on purpose; only the API sections listed below are granted.
+  # POST must stay enabled so jobs can create containers: a fully compromised
+  # runner can still ask Docker for a privileged container, so keep workflows
+  # (and who can trigger them) trusted.
+  gitea-socket-proxy:
+    container_name: gitea-socket-proxy
+    image: tecnativa/docker-socket-proxy@sha256:be1ac64f33bd82043beb504822a17ba6b71668ea1ad7cf51a9a01d27bb7ab047
+    restart: unless-stopped
+    networks:
+      - gitea-runner
+    privileged: true
+    environment:
+      - POST=1
+      - CONTAINERS=1
+      - NETWORKS=1
+      - IMAGES=1
+      - EXEC=1
+      - ALLOW_START=1
+      - ALLOW_STOP=1
+      - ALLOW_RESTARTS=1
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+
   gitea-runner:
     container_name: gitea-runner
     image: docker.io/gitea/runner:6.1.0
     restart: unless-stopped
     networks:
-      - homelab-network
+      - gitea-runner
     security_opt:
       - no-new-privileges:true
     environment:
       - GITEA_INSTANCE_URL=https://git.rodneyosodo.com
       - GITEA_RUNNER_REGISTRATION_TOKEN=${GITEA_RUNNER_REGISTRATION_TOKEN}
+      - DOCKER_HOST=tcp://gitea-socket-proxy:2375
     volumes:
       - ~/docker-volumes/gitea/runner/data:/data
-      - /var/run/docker.sock:/var/run/docker.sock
     depends_on:
       gitea:
         condition: service_healthy
         restart: true
+      gitea-socket-proxy:
+        condition: service_started
