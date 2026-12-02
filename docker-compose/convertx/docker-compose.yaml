@@ -7,6 +7,8 @@ services:
       - homelab-network
     security_opt:
       - no-new-privileges:true
+    cap_drop:
+      - ALL
     ports:
       - "6010:3000"
     environment:

@@ -3,11 +3,13 @@ services:
     container_name: grafana
     image: docker.io/grafana/grafana:13.3.2
     restart: unless-stopped
-    user: root
+    user: "472:472"
     networks:
       - homelab-network
     security_opt:
       - no-new-privileges:true
+    cap_drop:
+      - ALL
     ports:
       - 3060:3000
     environment:

@@ -77,6 +77,8 @@ services:
     networks:
       - gitea-runner
     privileged: true
+    security_opt:
+      - no-new-privileges:true
     environment:
       - POST=1
       - CONTAINERS=1

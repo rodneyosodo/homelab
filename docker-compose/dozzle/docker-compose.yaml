@@ -7,6 +7,8 @@ services:
       - homelab-network
     security_opt:
       - no-new-privileges:true
+    cap_drop:
+      - ALL
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ~/docker-volumes/dozzle/data:/data
@@ -14,5 +16,5 @@ services:
       - 3070:8080
     environment:
       - DOZZLE_NO_ANALYTICS=true
-      - DOZZLE_ENABLE_ACTIONS=true
-      - DOZZLE_ENABLE_SHELL=true
+      - DOZZLE_ENABLE_ACTIONS=false
+      - DOZZLE_ENABLE_SHELL=false

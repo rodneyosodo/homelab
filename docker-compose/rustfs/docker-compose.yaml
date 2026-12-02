@@ -7,6 +7,8 @@ services:
       - homelab-network
     security_opt:
       - no-new-privileges:true
+    cap_drop:
+      - ALL
     ports:
       - "5010:5010" # S3 API port
       - "5011:5011" # Console port
@@ -15,8 +17,8 @@ services:
       - RUSTFS_CONSOLE_ADDRESS=0.0.0.0:5011
       - RUSTFS_CONSOLE_ENABLE=true
       - RUSTFS_EXTERNAL_ADDRESS=:5010 # Same as internal since no port mapping
-      - RUSTFS_CORS_ALLOWED_ORIGINS=*
-      - RUSTFS_CONSOLE_CORS_ALLOWED_ORIGINS=*
+      - RUSTFS_CORS_ALLOWED_ORIGINS=https://s3.rodneyosodo.com,https://rustfs.rodneyosodo.com
+      - RUSTFS_CONSOLE_CORS_ALLOWED_ORIGINS=https://rustfs.rodneyosodo.com
       - RUSTFS_ACCESS_KEY=${RUSTFS_ACCESS_KEY}
       - RUSTFS_SECRET_KEY=${RUSTFS_SECRET_KEY}
       - RUSTFS_OBS_LOGGER_LEVEL=info

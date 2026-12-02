@@ -7,9 +7,11 @@ services:
       - homelab-network
     security_opt:
       - no-new-privileges:true
+    cap_drop:
+      - ALL
     ports:
       - 3020:6157
-      - 3021:3021
+      - 127.0.0.1:3021:3021
       # - 2222:2222 # SSH port, can be removed if you don't use SSH
     volumes:
       - ~/docker-volumes/opengist:/opengist

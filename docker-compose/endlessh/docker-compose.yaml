@@ -7,6 +7,8 @@ services:
       - homelab-network
     security_opt:
       - no-new-privileges:true
+    cap_drop:
+      - ALL
     command:
       - "-enable_prometheus"
       - "-logtostderr"
@@ -22,4 +24,4 @@ services:
       - LOGFILE=false
     ports:
       - 1111:2222
-      - 2112:2112
+      - 127.0.0.1:2112:2112
