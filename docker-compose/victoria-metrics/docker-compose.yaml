@@ -9,6 +9,9 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
+    # Data is owned by the host user (uid 1000). Running as that uid avoids
+    # needing DAC_OVERRIDE/CHOWN after capabilities are dropped.
+    user: "1000:1000"
     ports:
       - 4082:4082
     volumes:

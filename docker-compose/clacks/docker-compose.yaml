@@ -9,6 +9,10 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
+    # Run as the unprivileged clacks user (uid/gid 10001). The data volume is
+    # already owned by that user, so the entrypoint's root-only chown/su-exec
+    # path is not needed and no SETUID/SETGID capabilities are required.
+    user: "10001:10001"
     volumes:
       - ~/docker-volumes/clacks/data:/data
     ports:

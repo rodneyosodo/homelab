@@ -11,6 +11,8 @@ services:
       - ALL
     command:
       - "-enable_prometheus"
+      - "-healthcheck_enabled"
+      - "-healthcheck_port=51000"
       - "-logtostderr"
       - "-v=3"
       - "-geoip_supplier=ip-api"

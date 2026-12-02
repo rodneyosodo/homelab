@@ -9,6 +9,10 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
+    # Run as the data owner directly. The entrypoint detects a non-root uid and
+    # execs opengist without the groupmod/usermod/chown/su sequence that needs
+    # SETUID/SETGID.
+    user: "1000:1000"
     ports:
       - 3020:6157
       - 127.0.0.1:3021:3021

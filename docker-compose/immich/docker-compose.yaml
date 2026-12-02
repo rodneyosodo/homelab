@@ -15,11 +15,14 @@ services:
     ports:
       - 2090:2283
     depends_on:
-      - immich-redis
-      - immich-postgres
+      immich-redis:
+        condition: service_healthy
+      immich-postgres:
+        condition: service_healthy
     environment:
       - IMMICH_VERSION=v3
       - TZ=Africa/Nairobi
+      - IMMICH_MEDIA_LOCATION=/usr/src/app/upload
       - REDIS_HOSTNAME=immich-redis
       - REDIS_PORT=6379
       - REDIS_PASSWORD=${IMMICH_REDIS_PASSWORD}
@@ -67,6 +70,12 @@ services:
     shm_size: 128mb
     volumes:
       - ~/docker-volumes/immich/postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 
   immich-redis:
     container_name: immich-redis
@@ -76,8 +85,19 @@ services:
       - homelab-network
     security_opt:
       - no-new-privileges:true
-    command: /bin/sh -c "redis-server --requirepass ${IMMICH_REDIS_PASSWORD}"
+    command:
+      - /bin/sh
+      - -c
+      - exec redis-server $${REDIS_PASSWORD:+--requirepass "$$REDIS_PASSWORD"}
     volumes:
       - ~/docker-volumes/immich/redis:/data
     environment:
       - REDIS_PASSWORD=${IMMICH_REDIS_PASSWORD}
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - if [ -n "$$REDIS_PASSWORD" ]; then redis-cli --no-auth-warning -a "$$REDIS_PASSWORD" ping | grep -q PONG; else redis-cli ping | grep -q PONG; fi
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s

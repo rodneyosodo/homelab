@@ -84,6 +84,7 @@ services:
       - CONTAINERS=1
       - NETWORKS=1
       - IMAGES=1
+      - VOLUMES=1
       - EXEC=1
       - ALLOW_START=1
       - ALLOW_STOP=1
@@ -97,10 +98,11 @@ services:
     restart: unless-stopped
     networks:
       - gitea-runner
+      - homelab-network
     security_opt:
       - no-new-privileges:true
     environment:
-      - GITEA_INSTANCE_URL=https://git.rodneyosodo.com
+      - GITEA_INSTANCE_URL=http://gitea:3000
       - GITEA_RUNNER_REGISTRATION_TOKEN=${GITEA_RUNNER_REGISTRATION_TOKEN}
       - DOCKER_HOST=tcp://gitea-socket-proxy:2375
     volumes:

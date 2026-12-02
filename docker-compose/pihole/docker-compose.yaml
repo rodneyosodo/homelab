@@ -40,6 +40,14 @@ services:
       - 2052:53/udp
     security_opt:
       - no-new-privileges:true
+    # unbound.conf binds 0.0.0.0@2052 inside the container (host 2052 -> 53),
+    # so the image's default port-53 healthcheck always fails. Query 2052.
+    healthcheck:
+      test: ["CMD-SHELL", "drill @127.0.0.1 -p 2052 cloudflare.com || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
 
   pihole-exporter:
     container_name: pihole-exporter
