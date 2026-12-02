@@ -3,6 +3,7 @@ services:
     container_name: it-tools
     image: docker.io/corentinth/it-tools:latest
     restart: unless-stopped
+    mem_limit: 1G
     networks:
       - homelab-network
     security_opt:

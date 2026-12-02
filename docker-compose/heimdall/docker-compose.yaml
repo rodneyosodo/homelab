@@ -3,6 +3,7 @@ services:
     container_name: heimdall
     image: docker.io/linuxserver/heimdall:2.8.4
     restart: unless-stopped
+    mem_limit: 1G
     networks:
       - homelab-network
     environment:

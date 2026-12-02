@@ -128,11 +128,13 @@ services:
       dawarich-app:
         condition: service_healthy
         restart: true
+    mem_limit: 2G
 
   dawarich-db:
     container_name: dawarich-db
     image: docker.io/postgis/postgis:17-3.5-alpine
     restart: always
+    mem_limit: 2G
     networks:
       - homelab-network
     security_opt:
@@ -159,6 +161,7 @@ services:
     container_name: dawarich-redis
     image: docker.io/redis:7.4-alpine
     restart: always
+    mem_limit: 1G
     networks:
       - homelab-network
     security_opt:

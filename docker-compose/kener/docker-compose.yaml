@@ -3,6 +3,7 @@ services:
     container_name: kener
     image: docker.io/rajnandan1/kener:v4.2.2
     restart: unless-stopped
+    mem_limit: 2G
     networks:
       - homelab-network
     security_opt:
@@ -31,6 +32,7 @@ services:
     container_name: kener-db
     image: docker.io/postgres:16.1
     restart: unless-stopped
+    mem_limit: 1G
     networks:
       - homelab-network
     security_opt:
@@ -55,6 +57,7 @@ services:
     container_name: kener-redis
     image: docker.io/redis:8-alpine
     restart: unless-stopped
+    mem_limit: 1G
     networks:
       - homelab-network
     security_opt:
@@ -64,3 +67,9 @@ services:
       - ~/docker-volumes/kener/redis:/data
     environment:
       - REDIS_PASSWORD=${KENER_REDIS_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$REDIS_PASSWORD\" ping | grep PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s

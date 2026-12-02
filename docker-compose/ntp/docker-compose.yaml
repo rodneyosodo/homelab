@@ -3,6 +3,7 @@ services:
     container_name: ntp
     image: docker.io/cturra/ntp:latest
     restart: unless-stopped
+    mem_limit: 1G
     networks:
       - homelab-network
     ports:

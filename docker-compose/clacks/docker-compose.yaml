@@ -3,6 +3,7 @@ services:
     image: ghcr.io/rodneyosodo/clacks:v0.2.2
     container_name: clacks
     restart: unless-stopped
+    mem_limit: 1G
     networks:
       - homelab-network
     security_opt:

@@ -7,6 +7,7 @@ services:
     container_name: gitea
     image: docker.io/gitea/gitea:28.4.0
     restart: unless-stopped
+    mem_limit: 4G
     networks:
       - homelab-network
     security_opt:
@@ -45,6 +46,7 @@ services:
     container_name: gitea-db
     image: docker.io/postgres:16.1
     restart: unless-stopped
+    mem_limit: 1G
     networks:
       - homelab-network
     security_opt:
@@ -74,6 +76,7 @@ services:
     container_name: gitea-socket-proxy
     image: tecnativa/docker-socket-proxy@sha256:be1ac64f33bd82043beb504822a17ba6b71668ea1ad7cf51a9a01d27bb7ab047
     restart: unless-stopped
+    mem_limit: 1G
     networks:
       - gitea-runner
     privileged: true
@@ -113,6 +116,7 @@ services:
       - DOCKER_HOST=tcp://gitea-socket-proxy:2375
     volumes:
       - ~/docker-volumes/gitea/runner/data:/data
+    mem_limit: 1G
     depends_on:
       gitea:
         condition: service_healthy

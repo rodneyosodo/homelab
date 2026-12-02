@@ -7,6 +7,7 @@ services:
     container_name: karakeep-app
     image: ghcr.io/karakeep-app/karakeep:0.35.0
     restart: unless-stopped
+    mem_limit: 2G
     networks:
       - homelab-network
       - karakeep-browser
@@ -40,6 +41,7 @@ services:
     container_name: karakeep-chrome
     image: docker.io/zenika/alpine-chrome:124
     restart: unless-stopped
+    mem_limit: 2G
     networks:
       - karakeep-browser
     security_opt:
@@ -56,6 +58,7 @@ services:
     container_name: karakeep-meilisearch
     image: docker.io/getmeili/meilisearch:v1.58.0
     restart: unless-stopped
+    mem_limit: 2G
     networks:
       - homelab-network
     security_opt:

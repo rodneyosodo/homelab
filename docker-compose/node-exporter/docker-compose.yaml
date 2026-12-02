@@ -3,6 +3,7 @@ services:
     container_name: node-exporter
     image: docker.io/prom/node-exporter:v1.13.1
     restart: unless-stopped
+    mem_limit: 1G
     network_mode: host
     pid: host
     security_opt:

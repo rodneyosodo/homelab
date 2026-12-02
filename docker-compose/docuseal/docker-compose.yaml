@@ -3,6 +3,7 @@ services:
     container_name: docuseal
     image: docker.io/docuseal/docuseal:3.4.0
     restart: unless-stopped
+    mem_limit: 2G
     networks:
       - homelab-network
     security_opt:
@@ -12,7 +13,8 @@ services:
     ports:
       - 4010:3000
     depends_on:
-      - docuseal-db
+      docuseal-db:
+        condition: service_healthy
     environment:
       - DATABASE_URL=${DOCUSEAL_POSTGRES_URL}
 
@@ -20,6 +22,7 @@ services:
     container_name: docuseal-db
     image: docker.io/postgres:16.1
     restart: unless-stopped
+    mem_limit: 1G
     networks:
       - homelab-network
     security_opt:

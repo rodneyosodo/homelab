@@ -3,6 +3,7 @@ services:
     container_name: rustfs
     image: docker.io/rustfs/rustfs:1.0.7
     restart: unless-stopped
+    mem_limit: 1G
     networks:
       - homelab-network
     security_opt:

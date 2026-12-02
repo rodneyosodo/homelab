@@ -3,6 +3,7 @@ services:
     container_name: convertx
     image: ghcr.io/c4illin/convertx:v0.20.0
     restart: unless-stopped
+    mem_limit: 1G
     networks:
       - homelab-network
     security_opt:

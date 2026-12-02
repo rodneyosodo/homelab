@@ -3,6 +3,7 @@ services:
     container_name: portainer
     image: docker.io/portainer/portainer-ce:2.45.4
     restart: unless-stopped
+    mem_limit: 1G
     networks:
       - homelab-network
     ports:
@@ -12,3 +13,9 @@ services:
       - ~/docker-volumes/portainer-data:/data
     security_opt:
       - no-new-privileges:true
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider --no-check-certificate https://localhost:9443/api/system/status || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s

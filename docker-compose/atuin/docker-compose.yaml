@@ -3,6 +3,7 @@ services:
     container_name: atuin
     image: ghcr.io/atuinsh/atuin:18.24.2-1
     restart: unless-stopped
+    mem_limit: 1G
     networks:
       - homelab-network
     security_opt:
@@ -11,7 +12,8 @@ services:
     volumes:
       - ~/docker-volumes/atuin/config:/config
     depends_on:
-      - atuin-db
+      atuin-db:
+        condition: service_healthy
     ports:
       - ${ATUIN_PORT}:${ATUIN_PORT}
     environment:
@@ -25,6 +27,7 @@ services:
     container_name: atuin-db
     image: docker.io/postgres:16.1
     restart: unless-stopped
+    mem_limit: 1G
     networks:
       - homelab-network
     security_opt:

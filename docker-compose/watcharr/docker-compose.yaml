@@ -3,6 +3,7 @@ services:
     container_name: watcharr
     image: ghcr.io/sbondco/watcharr:v4.4.0
     restart: unless-stopped
+    mem_limit: 1G
     networks:
       - homelab-network
     security_opt:

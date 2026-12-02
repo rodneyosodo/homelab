@@ -3,6 +3,7 @@ services:
     container_name: endlessh
     image: ghcr.io/shizunge/endlessh-go:latest
     restart: unless-stopped
+    mem_limit: 1G
     networks:
       - homelab-network
     security_opt:

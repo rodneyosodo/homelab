@@ -3,6 +3,7 @@ services:
     container_name: victoria-metrics
     image: docker.io/victoriametrics/victoria-metrics:v1.157.0
     restart: unless-stopped
+    mem_limit: 2G
     networks:
       - homelab-network
     security_opt:
@@ -23,3 +24,9 @@ services:
       - -promscrape.config=/etc/prometheus/prometheus.yml
       - -promscrape.config.strictParse=false
       - -httpListenAddr=:4082
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:4082/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s

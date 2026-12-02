@@ -3,6 +3,7 @@ services:
     container_name: vaultwarden
     image: docker.io/vaultwarden/server:1.37.5
     restart: unless-stopped
+    mem_limit: 1G
     networks:
       - homelab-network
     security_opt:

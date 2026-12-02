@@ -3,6 +3,7 @@ services:
     container_name: paperless
     image: ghcr.io/paperless-ngx/paperless-ngx:3.5.1
     restart: unless-stopped
+    mem_limit: 4G
     networks:
       - homelab-network
     security_opt:
@@ -41,6 +42,7 @@ services:
     container_name: paperless-db
     image: docker.io/postgres:18
     restart: unless-stopped
+    mem_limit: 2G
     networks:
       - homelab-network
     security_opt:
@@ -65,6 +67,7 @@ services:
     container_name: paperless-redis
     image: docker.io/redis:8
     restart: unless-stopped
+    mem_limit: 1G
     networks:
       - homelab-network
     security_opt:
@@ -85,6 +88,7 @@ services:
     container_name: gotenberg
     image: docker.io/gotenberg/gotenberg:9.10
     restart: unless-stopped
+    mem_limit: 2G
     networks:
       - homelab-network
     security_opt:
@@ -104,6 +108,7 @@ services:
     container_name: tika
     image: docker.io/apache/tika:latest
     restart: unless-stopped
+    mem_limit: 2G
     networks:
       - homelab-network
     security_opt:
@@ -120,6 +125,7 @@ services:
     container_name: paperless-ai
     image: docker.io/clusterzx/paperless-ai:latest
     restart: unless-stopped
+    mem_limit: 2G
     networks:
       - homelab-network
     security_opt:
@@ -150,6 +156,7 @@ services:
     container_name: paperless-gpt
     image: docker.io/icereed/paperless-gpt:v0.31.0
     restart: unless-stopped
+    mem_limit: 2G
     networks:
       - homelab-network
     security_opt:

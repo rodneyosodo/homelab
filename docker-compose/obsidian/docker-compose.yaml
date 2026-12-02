@@ -3,6 +3,7 @@ services:
     container_name: obsidian
     image: lscr.io/linuxserver/obsidian:1.15.1
     restart: unless-stopped
+    mem_limit: 4G
     networks:
       - homelab-network
     security_opt:

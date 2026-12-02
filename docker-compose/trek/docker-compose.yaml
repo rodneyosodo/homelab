@@ -3,6 +3,7 @@ services:
     container_name: trek
     image: docker.io/mauriceboe/trek:5.2.1
     restart: unless-stopped
+    mem_limit: 2G
     networks:
       - homelab-network
     security_opt:

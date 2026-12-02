@@ -3,6 +3,7 @@ services:
     container_name: speedtest-tracker
     image: docker.io/linuxserver/speedtest-tracker:1.15.1
     restart: unless-stopped
+    mem_limit: 2G
     networks:
       - homelab-network
     security_opt:
@@ -29,12 +30,14 @@ services:
       - ~/docker-volumes/speedtest-tracker/config:/config
       - ~/docker-volumes/speedtest-tracker/web:/etc/ssl/web
     depends_on:
-      - speedtest-tracker-db
+      speedtest-tracker-db:
+        condition: service_healthy
 
   speedtest-tracker-db:
     container_name: speedtest-tracker-db
     image: docker.io/postgres:16.1
     restart: unless-stopped
+    mem_limit: 1G
     networks:
       - homelab-network
     environment:

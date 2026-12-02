@@ -3,6 +3,7 @@ services:
     container_name: pihole
     image: docker.io/pihole/pihole:2026.11.0
     restart: unless-stopped
+    mem_limit: 1G
     networks:
       homelab-network:
         ipv4_address: 172.30.0.100
@@ -24,12 +25,14 @@ services:
     security_opt:
       - no-new-privileges:true
     depends_on:
-      - unbound
+      unbound:
+        condition: service_healthy
 
   unbound:
     container_name: unbound
     image: docker.io/mvance/unbound:1.22.0
     restart: unless-stopped
+    mem_limit: 1G
     networks:
       homelab-network:
         ipv4_address: 172.30.0.101
@@ -53,6 +56,7 @@ services:
     container_name: pihole-exporter
     image: docker.io/ekofr/pihole-exporter:v1.4.0
     restart: unless-stopped
+    mem_limit: 1G
     networks:
       homelab-network:
         ipv4_address: 172.30.0.110

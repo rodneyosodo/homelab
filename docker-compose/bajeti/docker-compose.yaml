@@ -3,6 +3,7 @@ services:
     container_name: bajeti-backend
     image: ghcr.io/rodneyosodo/bajeti/backend:0.4.2
     restart: unless-stopped
+    mem_limit: 1G
     networks:
       - homelab-network
     security_opt:
@@ -43,6 +44,7 @@ services:
     container_name: bajeti-dashboard
     image: ghcr.io/rodneyosodo/bajeti/dashboard:0.4.2
     restart: unless-stopped
+    mem_limit: 1G
     networks:
       - homelab-network
     security_opt:

@@ -3,6 +3,7 @@ services:
     container_name: hedgedoc
     image: quay.io/hedgedoc/hedgedoc:1.12.3
     restart: unless-stopped
+    mem_limit: 2G
     networks:
       - homelab-network
     security_opt:
@@ -22,12 +23,14 @@ services:
     ports:
       - 3050:3050
     depends_on:
-      - hedgedoc-db
+      hedgedoc-db:
+        condition: service_healthy
 
   hedgedoc-db:
     container_name: hedgedoc-db
     image: docker.io/postgres:16.1
     restart: unless-stopped
+    mem_limit: 1G
     networks:
       - homelab-network
     security_opt:
