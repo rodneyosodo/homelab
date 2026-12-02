@@ -91,6 +91,12 @@ services:
       - ALLOW_RESTARTS=1
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 2375"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
 
   gitea-runner:
     container_name: gitea-runner
@@ -112,4 +118,4 @@ services:
         condition: service_healthy
         restart: true
       gitea-socket-proxy:
-        condition: service_started
+        condition: service_healthy

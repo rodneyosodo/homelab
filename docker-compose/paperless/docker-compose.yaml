@@ -21,10 +21,14 @@ services:
       - PAPERLESS_TIKA_GOTENBERG_ENDPOINT=http://gotenberg:3000
       - PAPERLESS_TIKA_ENDPOINT=http://tika:9998
     depends_on:
-      - paperless-db
-      - paperless-redis
-      - gotenberg
-      - tika
+      paperless-db:
+        condition: service_healthy
+      paperless-redis:
+        condition: service_healthy
+      gotenberg:
+        condition: service_healthy
+      tika:
+        condition: service_healthy
     ports:
       - 5030:8000
     volumes:
@@ -70,6 +74,12 @@ services:
       - ~/docker-volumes/paperless/redis:/data
     environment:
       - REDIS_PASSWORD=${PAPERLESS_REDIS_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli --no-auth-warning -a \"$$REDIS_PASSWORD\" ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 
   gotenberg:
     container_name: gotenberg
@@ -83,6 +93,12 @@ services:
       - "gotenberg"
       - "--chromium-disable-javascript=true"
       - "--chromium-allow-list=file:///tmp/.*"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 
   tika:
     container_name: tika
@@ -92,6 +108,13 @@ services:
       - homelab-network
     security_opt:
       - no-new-privileges:true
+    healthcheck:
+      # No curl/wget in the image; bash /dev/tcp is a cheap TCP liveness check.
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/9998"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 
   paperless-ai:
     container_name: paperless-ai
@@ -102,8 +125,10 @@ services:
     security_opt:
       - no-new-privileges:true
     depends_on:
-      - ollama
-      - paperless
+      ollama:
+        condition: service_healthy
+      paperless:
+        condition: service_healthy
     ports:
       - 5031:3000
     environment:
@@ -130,8 +155,10 @@ services:
     security_opt:
       - no-new-privileges:true
     depends_on:
-      - ollama
-      - paperless
+      ollama:
+        condition: service_healthy
+      paperless:
+        condition: service_healthy
     ports:
       - 5032:8080
     environment:

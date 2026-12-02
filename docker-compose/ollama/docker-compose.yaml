@@ -15,6 +15,12 @@ services:
     volumes:
       - ~/docker-volumes/ollama/data:/root/.ollama
       - ~/docker-volumes/ollama/models:/ollama-models
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
 
   open-webui:
     container_name: open-webui
@@ -28,7 +34,8 @@ services:
       - TZ=Africa/Nairobi
       - OLLAMA_BASE_URL=http://ollama:11434
     depends_on:
-      - ollama
+      ollama:
+        condition: service_healthy
     ports:
       - 5020:8080
     volumes:
