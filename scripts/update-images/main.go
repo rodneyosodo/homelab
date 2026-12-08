@@ -21,6 +21,7 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"maps"
 	"math"
 	"net/http"
 	"net/url"
@@ -67,7 +68,7 @@ func parseTag(tag string) (version, bool) {
 		return version{}, false
 	}
 	var parts []int
-	for _, p := range strings.Split(m[2], ".") {
+	for p := range strings.SplitSeq(m[2], ".") {
 		n, err := strconv.Atoi(p)
 		if err != nil {
 			return version{}, false
@@ -110,7 +111,7 @@ func get(rawURL string, header http.Header) (*http.Response, []byte, error) {
 	defer func() { <-sem }()
 
 	var lastErr error
-	for attempt := 0; attempt < 4; attempt++ {
+	for attempt := range 4 {
 		if attempt > 0 {
 			time.Sleep(time.Duration(math.Pow(2, float64(attempt))) * time.Second)
 		}
@@ -118,9 +119,7 @@ func get(rawURL string, header http.Header) (*http.Response, []byte, error) {
 		if err != nil {
 			return nil, nil, err
 		}
-		for k, v := range header {
-			req.Header[k] = v
-		}
+		maps.Copy(req.Header, header)
 		resp, err := client.Do(req)
 		if err != nil {
 			lastErr = err
@@ -465,7 +464,7 @@ func resolve(name, tag string, minAge time.Duration, now time.Time, lister tagLi
 
 func splitList(s string) map[string]bool {
 	set := map[string]bool{}
-	for _, item := range strings.Split(s, ",") {
+	for item := range strings.SplitSeq(s, ",") {
 		if item = strings.TrimSpace(item); item != "" {
 			set[item] = true
 		}
