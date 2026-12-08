@@ -86,7 +86,7 @@ services:
 
   gotenberg:
     container_name: gotenberg
-    image: docker.io/gotenberg/gotenberg:9.10
+    image: docker.io/gotenberg/gotenberg:9.11
     restart: unless-stopped
     mem_limit: 2G
     networks:

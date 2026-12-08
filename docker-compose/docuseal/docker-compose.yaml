@@ -1,7 +1,7 @@
 services:
   docuseal:
     container_name: docuseal
-    image: docker.io/docuseal/docuseal:3.4.0
+    image: docker.io/docuseal/docuseal:3.4.1
     restart: unless-stopped
     mem_limit: 2G
     networks:

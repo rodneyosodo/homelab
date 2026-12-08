@@ -56,7 +56,7 @@ services:
 
   karakeep-meilisearch:
     container_name: karakeep-meilisearch
-    image: docker.io/getmeili/meilisearch:v1.58.0
+    image: docker.io/getmeili/meilisearch:v1.59.0
     restart: unless-stopped
     mem_limit: 2G
     networks:
