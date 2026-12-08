@@ -16,7 +16,7 @@ This document describes the Syncthing setup used to sync files across the PC, la
 | elgon | `RB4UPYS`                 | Laptop, Arch Linux                       |
 | thor  | `RZYEDOC`                 | PC                                       |
 | tana  | `MYWK6S5`                 | Proxmox VM, dedicated backup + sync node |
-| nzoia | `FTRETWW`                 | Mobile phone                             |
+| yala  | `FTRETWW`                 | Mobile phone                             |
 
 ## Folders
 
