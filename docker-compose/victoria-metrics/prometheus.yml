@@ -36,3 +36,9 @@ scrape_configs:
     static_configs:
       - targets:
           - pihole-exporter:2051
+
+  - job_name: photon
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - photon:2322

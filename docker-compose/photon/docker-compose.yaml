@@ -1,0 +1,31 @@
+services:
+  photon:
+    container_name: photon
+    image: docker.io/rtuszik/photon-docker:2.5.0
+    restart: unless-stopped
+    mem_limit: 4G
+    networks:
+      - homelab-network
+    security_opt:
+      - no-new-privileges:true
+    # No cap_drop: the entrypoint starts as root, chowns the data volume to
+    # PUID/PGID, then drops to the photon user (needs SETUID/SETGID/CHOWN).
+    environment:
+      - REGION=africa
+      - IMPORT_MODE=db
+      - UPDATE_STRATEGY=PARALLEL
+      - UPDATE_INTERVAL=720h
+      - JAVA_PARAMS=-Xmx3g
+      - ENABLE_METRICS=TRUE
+      - PUID=1000
+      - PGID=1000
+    volumes:
+      - ~/docker-volumes/photon/data:/photon/data
+    ports:
+      - 2322:2322
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:2322/status"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s

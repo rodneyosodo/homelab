@@ -39,6 +39,9 @@ services:
       - METRICS_PASSWORD=${DAWARICH_METRICS_PASSWORD}
       - SECRET_KEY_BASE=${DAWARICH_SECRET_KEY_BASE}
       - RAILS_LOG_TO_STDOUT="true"
+      - PHOTON_API_HOST=${PHOTON_API_HOST:-photon:2322}
+      - PHOTON_API_USE_HTTPS=${PHOTON_API_USE_HTTPS:-false}
+      - PHOTON_API_LANGUAGE=${PHOTON_API_LANGUAGE:-en}
       - SELF_HOSTED=true
       - STORE_GEODATA=true
       - SMTP_SERVER=${SMTP_HOST}
@@ -64,6 +67,8 @@ services:
       dawarich-redis:
         condition: service_healthy
         restart: true
+      photon:
+        condition: service_started
     deploy:
       resources:
         limits:
@@ -104,6 +109,9 @@ services:
       - METRICS_PASSWORD=${DAWARICH_METRICS_PASSWORD}
       - SECRET_KEY_BASE=${DAWARICH_SECRET_KEY_BASE}
       - RAILS_LOG_TO_STDOUT="true"
+      - PHOTON_API_HOST=${PHOTON_API_HOST:-photon:2322}
+      - PHOTON_API_USE_HTTPS=${PHOTON_API_USE_HTTPS:-false}
+      - PHOTON_API_LANGUAGE=${PHOTON_API_LANGUAGE:-en}
       - SELF_HOSTED=true
       - STORE_GEODATA=true
       - SMTP_SERVER=${SMTP_HOST}
@@ -128,6 +136,8 @@ services:
       dawarich-app:
         condition: service_healthy
         restart: true
+      photon:
+        condition: service_started
     mem_limit: 2G
 
   dawarich-db:
