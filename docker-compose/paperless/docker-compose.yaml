@@ -1,7 +1,7 @@
 services:
   paperless:
     container_name: paperless
-    image: ghcr.io/paperless-ngx/paperless-ngx:3.5.1
+    image: ghcr.io/paperless-ngx/paperless-ngx:3.6.1
     restart: unless-stopped
     mem_limit: 4G
     networks:
@@ -86,7 +86,7 @@ services:
 
   gotenberg:
     container_name: gotenberg
-    image: docker.io/gotenberg/gotenberg:9.11
+    image: docker.io/gotenberg/gotenberg:9.14
     restart: unless-stopped
     mem_limit: 2G
     networks:

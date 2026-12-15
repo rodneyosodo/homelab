@@ -1,7 +1,7 @@
 services:
   portainer:
     container_name: portainer
-    image: docker.io/portainer/portainer-ce:2.45.4
+    image: docker.io/portainer/portainer-ce:2.45.5
     restart: unless-stopped
     mem_limit: 1G
     networks:

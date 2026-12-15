@@ -1,7 +1,7 @@
 services:
   kener:
     container_name: kener
-    image: docker.io/rajnandan1/kener:v4.2.2
+    image: docker.io/rajnandan1/kener:v4.2.3
     restart: unless-stopped
     mem_limit: 2G
     networks:

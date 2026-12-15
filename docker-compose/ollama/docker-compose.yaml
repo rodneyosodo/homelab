@@ -1,7 +1,7 @@
 services:
   ollama:
     container_name: ollama
-    image: docker.io/ollama/ollama:0.40.19
+    image: docker.io/ollama/ollama:0.40.22
     restart: unless-stopped
     mem_limit: 10G
     networks:
@@ -25,7 +25,7 @@ services:
 
   open-webui:
     container_name: open-webui
-    image: ghcr.io/open-webui/open-webui:v0.13.5
+    image: ghcr.io/open-webui/open-webui:v0.14.0
     restart: unless-stopped
     mem_limit: 4G
     networks:

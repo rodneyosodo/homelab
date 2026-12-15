@@ -1,7 +1,7 @@
 services:
   grafana:
     container_name: grafana
-    image: docker.io/grafana/grafana:13.3.2
+    image: docker.io/grafana/grafana:13.4.0
     restart: unless-stopped
     mem_limit: 2G
     user: "472:472"

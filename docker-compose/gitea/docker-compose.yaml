@@ -103,7 +103,7 @@ services:
 
   gitea-runner:
     container_name: gitea-runner
-    image: docker.io/gitea/runner:6.1.0
+    image: docker.io/gitea/runner:6.2.0
     restart: unless-stopped
     networks:
       - gitea-runner
