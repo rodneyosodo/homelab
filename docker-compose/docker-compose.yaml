@@ -94,9 +94,6 @@ include:
   - path: ./it-tools/docker-compose.yaml
     project_directory: ..
     env_file: .env
-  - path: ./obsidian/docker-compose.yaml
-    project_directory: ..
-    env_file: .env
   - path: ./trek/docker-compose.yaml
     project_directory: ..
     env_file: .env
