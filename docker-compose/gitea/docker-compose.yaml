@@ -17,7 +17,7 @@ services:
       - TARGET=http://gitea:3000
       - CUSTOM_REAL_IP_HEADER=CF-Connecting-IP
       - DIFFICULTY=4
-      - METRICS_BIND=:9090
+      - METRICS_BIND=:4024
       - REDIRECT_DOMAINS=git.rodneyosodo.com
       - SERVE_ROBOTS_TXT=true
       - OG_PASSTHROUGH=true
@@ -30,6 +30,7 @@ services:
       start_period: 500ms
     ports:
       - 4023:4023
+      - 4024:4024
 
   gitea:
     container_name: gitea
