@@ -3,6 +3,34 @@ networks:
     driver: bridge
 
 services:
+  anubis:
+    container_name: anubis
+    image: ghcr.io/techarohq/anubis:v1.29.0
+    restart: unless-stopped
+    mem_limit: 512M
+    networks:
+      - homelab-network
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - BIND=:4023
+      - TARGET=http://gitea:3000
+      - CUSTOM_REAL_IP_HEADER=CF-Connecting-IP
+      - DIFFICULTY=4
+      - METRICS_BIND=:9090
+      - REDIRECT_DOMAINS=git.rodneyosodo.com
+      - SERVE_ROBOTS_TXT=true
+      - OG_PASSTHROUGH=true
+      - OG_EXPIRY_TIME=24h
+    healthcheck:
+      test: ["CMD", "anubis", "--healthcheck"]
+      interval: 5s
+      timeout: 30s
+      retries: 5
+      start_period: 500ms
+    ports:
+      - 4023:4023
+
   gitea:
     container_name: gitea
     image: docker.io/gitea/gitea:28.4.0
@@ -27,6 +55,10 @@ services:
       - GITEA__mailer__USER=${SMTP_NAME}
       - GITEA__mailer__PASSWD="""${SMTP_PASSWORD}"""
       - GITEA__service__DISABLE_REGISTRATION=true
+      - GITEA__service__REQUIRE_SIGNIN_VIEW=expensive
+      - GITEA__qos__ENABLED=true
+      - GITEA__qos__MAX_WAITING=100
+      - GITEA__qos__TARGET_WAIT_TIME=250ms
       - GITEA_RUNNER_REGISTRATION_TOKEN=${GITEA_RUNNER_REGISTRATION_TOKEN}
     volumes:
       - ~/docker-volumes/gitea/data:/data/
