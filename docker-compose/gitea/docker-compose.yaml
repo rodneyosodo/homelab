@@ -5,7 +5,7 @@ networks:
 services:
   anubis:
     container_name: anubis
-    image: ghcr.io/techarohq/anubis:v1.29.0
+    image: ghcr.io/techarohq/anubis:v1.29.1
     restart: unless-stopped
     mem_limit: 512M
     networks:
@@ -18,19 +18,29 @@ services:
       - CUSTOM_REAL_IP_HEADER=CF-Connecting-IP
       - DIFFICULTY=4
       - METRICS_BIND=:4024
+      - POLICY_FNAME=/etc/anubis/policy.yaml
+      - ED25519_PRIVATE_KEY_HEX_FILE=/run/secrets/anubis-ed25519-key
       - REDIRECT_DOMAINS=git.rodneyosodo.com
       - SERVE_ROBOTS_TXT=true
       - OG_PASSTHROUGH=true
       - OG_EXPIRY_TIME=24h
+    volumes:
+      - ./docker-compose/gitea/anubis/policy.yaml:/etc/anubis/policy.yaml:ro
+      - ~/docker-volumes/gitea/anubis:/data/anubis
+      - ~/docker-volumes/gitea/anubis/ed25519.key:/run/secrets/anubis-ed25519-key:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     healthcheck:
       test: ["CMD", "anubis", "--healthcheck"]
       interval: 5s
       timeout: 30s
       retries: 5
       start_period: 500ms
-    ports:
-      - 4023:4023
-      - 4024:4024
+    # Internal only: cloudflared reaches anubis:4023 over homelab-network and
+    # VictoriaMetrics scrapes anubis:4024. Do not publish these on the host.
 
   gitea:
     container_name: gitea
@@ -60,13 +70,14 @@ services:
       - GITEA__qos__ENABLED=true
       - GITEA__qos__MAX_WAITING=100
       - GITEA__qos__TARGET_WAIT_TIME=250ms
+      - GITEA__security__REVERSE_PROXY_TRUSTED_PROXIES=172.30.0.0/16
       - GITEA_RUNNER_REGISTRATION_TOKEN=${GITEA_RUNNER_REGISTRATION_TOKEN}
     volumes:
       - ~/docker-volumes/gitea/data:/data/
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     ports:
-      - 4020:3000
+      - 127.0.0.1:4020:3000
       - 4021:22
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://localhost:3000/"]

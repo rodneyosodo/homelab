@@ -1,0 +1,68 @@
+# Anubis policy for git.rodneyosodo.com.
+#
+# Bot rules mirror the bundled default policy via
+# (data)/meta/default-config.yaml. The status codes, Open Graph defaults, and
+# tiered thresholds are copied from the bundled data/botPolicies.yaml so the
+# default challenge behavior is preserved. Re-check this file on Anubis
+# upgrades for new default rules or thresholds.
+
+bots:
+  - import: (data)/meta/default-config.yaml
+
+store:
+  backend: bbolt
+  parameters:
+    path: /data/anubis/anubis.bdb
+
+honeypot:
+  enabled: true
+  implementation: naive
+  # Uncomment when a CrowdSec/fail2ban consumer is ready to use the IP list:
+  # ip_log_file: /data/anubis/honeypot.addrs
+
+openGraph:
+  enabled: false
+  considerHost: false
+  ttl: 24h
+
+status_codes:
+  CHALLENGE: 200
+  DENY: 200
+
+thresholds:
+  - name: minimal-suspicion
+    expression: weight <= 0
+    action: ALLOW
+  - name: mild-suspicion
+    expression:
+      all:
+        - weight > 0
+        - weight < 10
+    action: CHALLENGE
+    challenge:
+      algorithm: metarefresh
+      difficulty: 1
+  - name: moderate-suspicion
+    expression:
+      all:
+        - weight >= 10
+        - weight < 20
+    action: CHALLENGE
+    challenge:
+      algorithm: fast
+      difficulty: 2
+  - name: mild-proof-of-work
+    expression:
+      all:
+        - weight >= 20
+        - weight < 30
+    action: CHALLENGE
+    challenge:
+      algorithm: fast
+      difficulty: 4
+  - name: extreme-suspicion
+    expression: weight >= 30
+    action: CHALLENGE
+    challenge:
+      algorithm: fast
+      difficulty: 6

@@ -42,3 +42,8 @@ scrape_configs:
     static_configs:
       - targets:
           - photon:2322
+
+  - job_name: anubis
+    static_configs:
+      - targets:
+          - anubis:4024
