@@ -1,7 +1,7 @@
 services:
   pihole:
     container_name: pihole
-    image: docker.io/pihole/pihole:2026.11.0
+    image: docker.io/pihole/pihole:2026.12.0
     restart: unless-stopped
     mem_limit: 1G
     networks:
