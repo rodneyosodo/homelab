@@ -1,7 +1,7 @@
 services:
   watcharr:
     container_name: watcharr
-    image: ghcr.io/sbondco/watcharr:v4.5.1
+    image: ghcr.io/sbondco/watcharr:v4.6.1
     restart: unless-stopped
     mem_limit: 1G
     networks:
